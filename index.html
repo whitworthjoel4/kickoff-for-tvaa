@@ -2041,7 +2041,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
     var hc=document.createElement('canvas'); hc.id='sky'; hc.setAttribute('aria-hidden','true');
     H.r=new T.WebGLRenderer({canvas:hc,alpha:true,antialias:true});
     H.r.outputColorSpace=T.SRGBColorSpace; H.r.toneMapping=T.ACESFilmicToneMapping; H.r.toneMappingExposure=1.1; H.r.localClippingEnabled=true;
-    document.body.appendChild(hc);
+    document.body.appendChild(hc); H.canvas=hc;
     H.scene=new T.Scene(); H.scene.environment=envMap(H.r);
     H.cam=new T.PerspectiveCamera(35,1,.1,200); H.cam.position.set(0,0,14);
     H.scene.add(new T.HemisphereLight(0xcfe6ff,0x120c0a,.8));
@@ -2095,6 +2095,9 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
   function loop(){ if(!raf&&ready) raf=requestAnimationFrame(frame); }
   function frame(now){
     raf=0;
+    /* off the home page the helicopter must never show, whatever the observer last said */
+    if(home.hidden&&!running) R.vis=false;
+    if(H.canvas) H.canvas.style.visibility=(home.hidden&&!running)?'hidden':'';
     var showHeli=R.vis||running;
     if(R.vis){ R.u.uT.value=now/1000; R.r.render(R.scene,R.cam); }
     if(showHeli){
@@ -2160,7 +2163,9 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
     if(e.key==='Escape'&&running){ finish(true); return; }
     if(/^(ArrowDown|PageDown| )$/.test(e.key) && !/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.target.tagName) && !e.target.closest('.badge,.lens')) onIntent(e,true);
   });
-  window.addEventListener('hashchange',function(){ if(running) finish(false); setTimeout(function(){ if(ready){ size(); loop(); } },80); });
+  window.addEventListener('hashchange',function(){ if(running) finish(false);
+    if(ready&&home.hidden){ R.vis=false; H.canvas.style.visibility='hidden'; H.r.clear(); H.shown=false; }
+    setTimeout(function(){ if(ready){ if(home.hidden){ R.vis=false; H.canvas.style.visibility='hidden'; } else { var b=intro.getBoundingClientRect(); R.vis=b.bottom>0&&b.top<window.innerHeight; H.canvas.style.visibility=''; } size(); loop(); } },80); });
 })();
 
 /* A hairline along the top edge that fills as the page is read. */
