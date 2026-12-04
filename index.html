@@ -415,6 +415,12 @@ footer.site .wrap{padding-block:26px;display:flex;justify-content:space-between;
 .badge:focus-visible{outline:3px solid var(--red);outline-offset:4px}
 .badge .card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(var(--ry,0deg));transition:transform .75s cubic-bezier(.2,.85,.25,1)}
 .badge[aria-pressed="true"] .card{transform:rotateY(180deg)}
+/* iOS Safari ignores backface-visibility on layered children, so the front showed through
+   the back mirrored. Each face is hidden outright at the midpoint of the flip instead. */
+.badge .face.front{visibility:visible;transition:visibility 0s .3s}
+.badge .face.back{visibility:hidden;transition:visibility 0s .3s}
+.badge[aria-pressed="true"] .face.front{visibility:hidden}
+.badge[aria-pressed="true"] .face.back{visibility:visible}
 .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:0 12px 10px;text-align:center;box-shadow:0 14px 26px -14px rgba(0,0,0,.45)}
 .face::before{content:"";position:absolute;left:0;right:0;top:0;height:58px;background:repeating-linear-gradient(135deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.1) 6px 8px),linear-gradient(180deg,var(--tone),var(--tone-d))}
 .face::after{content:"";position:absolute;left:50%;top:9px;width:34px;height:7px;margin-left:-17px;border-radius:7px;background:var(--chalk);box-shadow:inset 0 1px 2px rgba(0,0,0,.55)}
@@ -1480,11 +1486,14 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
       </div>
       <h3>Skills for our careers</h3>
       <div class="tbl"><table>
-        <thead><tr><th scope="col">Team member</th><th scope="col">Skill developed</th><th scope="col">How it helps in future</th></tr></thead>
+        <thead><tr><th scope="col">Team member</th><th scope="col">What I learnt and where I'll use it</th></tr></thead>
         <tbody>
-          <tr><td>Joel Whitworth</td><td><span class="todo">[e.g. stakeholder negotiation under time pressure]</span></td><td><span class="todo">[link to placement or career plans]</span></td></tr>
-          <tr><td><span class="todo">[Name]</span></td><td><span class="todo">[skill]</span></td><td><span class="todo">[future use]</span></td></tr>
-          <tr><td><span class="todo">[Name]</span></td><td><span class="todo">[skill]</span></td><td><span class="todo">[future use]</span></td></tr>
+          <tr><td>Joel Whitworth</td><td>“When the venue fell through, I had to keep several clubs, a charity and my team informed while re-planning the date. On my placement at Bregal, I'll use that when coordinating requests between a company, its advisers and the deal team to a fixed timetable, and when a plan has to change at short notice.”</td></tr>
+          <tr><td>Dino Veludo</td><td>“Managing a squad of 16 showed me how group dynamics affect performance. Matching roles to people's strengths and sharing out game time kept the team efficient and avoided injury. When I manage a team, I'll use that to allocate work on a project by strength and spread the load so no one burns out.”</td></tr>
+          <tr><td>Josh Ganski</td><td>“Designing the campaign graphics let me build on the content I made for my university 6-a-side team, on a much larger scale and for a real charity. It sparked an interest in pursuing a long-term career in that industry, creating content that turns viewers into supporters, as our graphics did by sending people to the JustGiving page.”</td></tr>
+          <tr><td>Mateusz Luther</td><td>“Writing the LinkedIn post taught me that people act when the key facts are front and centre: why TVAA needs donations, when and where the match was, and one link to give. In a marketing role, I'll use that when creating LinkedIn posts, making sure the key data a reader needs is clear in the post itself, then checking the analytics to see what worked.”</td></tr>
+          <tr><td>George Blair</td><td>“Setting up and running the stall taught me to plan logistics backwards from a fixed start time. I'll use that in operations and events work, such as running a stand at a trade show or planning delivery schedules.”</td></tr>
+          <tr><td>Rajvir Liddar</td><td>“My matchday photos became evidence for the whole e-portfolio, which taught me to plan shots around the story they need to tell. I'll bring that back to the photography I do for my family's restaurant's social media, planning posts around what we want customers to feel or do. I'll also use it when photographing company events or choosing images for a campaign or report.”</td></tr>
         </tbody>
       </table></div>
     </div>
