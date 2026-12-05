@@ -523,6 +523,18 @@ tfoot td{border-bottom:1px solid var(--ink)}
 .engine.panel>div:not(:last-child)::after{content:none}
 .engine.panel>div b{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.05;color:#fff;margin-bottom:8px}
 .engine.panel>div span{color:var(--pb-mute);font-size:.95rem}
+.cyc-tabs{display:flex;flex-wrap:wrap;gap:6px;background:#080402;border:1px solid var(--pb-dim);border-bottom:0;padding:12px 12px 0}
+.cyc-tabs button{font:inherit;font-size:.92rem;line-height:1.2;padding:10px 14px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--pb-mute);cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.cyc-tabs button:hover{color:#fff}
+.cyc-tabs button[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+.cyc-tabs button:focus-visible{outline:2px solid var(--pb);outline-offset:-2px}
+.cyc-tabs+.cycle.panel,.cyc-tabs~.cycle.panel{border-top-color:rgba(182,223,245,.14)}
+.cycle.panel[hidden]{display:none}
+.cyc-wrap>.cycle.panel{border-top-left-radius:0;border-top-right-radius:0;border-top-color:rgba(182,223,245,.14)}
+.cyc-tabs{border-radius:20px 20px 0 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.cyc-tabs::-webkit-scrollbar{display:none}
+.cyc-tabs button{white-space:nowrap;flex:none}
+@media (max-width:600px){.cyc-tabs{padding:6px 6px 0;gap:2px}.cyc-tabs button{flex:1 1 0;min-width:0;white-space:normal;text-align:center;font-size:.8rem;padding:10px 6px 11px}}
 .cycle.panel>li{font-size:.96rem;line-height:1.5;color:#C5D8E4;padding-bottom:2px}
 .cycle.panel>li::before{font-family:var(--display);font-weight:400;font-size:2.6rem;color:var(--pb);line-height:1}
 .cycle.panel>li b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:#fff;margin:2px 0 8px}
@@ -1469,20 +1481,36 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
     <div class="block stack">
       <div class="read flow">
         <h2>Reflection</h2>
-        <p>We used Bassot's <span class="cite">(2013)</span> integrated reflective cycle because it builds theory into each reflection rather than adding it at the end. Our biggest learning came from the venue search.</p>
+        <p>We used Bassot's <span class="cite">(2013)</span> integrated reflective cycle because it builds theory into each reflection rather than adding it at the end. We reflected on three experiences; select each one to see its four stages.</p>
       </div>
-      <ol class="cycle panel">
+      <div class="cyc-wrap">
+      <div class="cyc-tabs" role="tablist" aria-label="Reflections">
+        <button type="button" role="tab" id="ct1" aria-controls="cp1" aria-selected="true">The venue search</button>
+        <button type="button" role="tab" id="ct2" aria-controls="cp2" aria-selected="false" tabindex="-1">The ambassador video</button>
+        <button type="button" role="tab" id="ct3" aria-controls="cp3" aria-selected="false" tabindex="-1">One point of contact</button>
+      </div>
+      <ol class="cycle panel" id="cp1" role="tabpanel" aria-labelledby="ct1">
         <li><b>Experience</b>Our approved plan relied on one venue and one date. A fixture clash moved us off 15 November, and our replacement, Thame United, then lost availability.</li>
         <li><b>Reflection on action</b>We scored venue cancellation as a low risk because Kidlington had offered a free pitch. We released our back-ups too early, and rebuilding them cost us most of our promotion time.</li>
         <li><b>Theory</b>Stakeholder positions move <span class="cite">(Olander and Landin, 2005)</span>. Venue owners had high power from the start, and we should have managed them as key players earlier.</li>
         <li><b>Preparation</b>Next time we would hold two written options until the date is fixed, check players' fixtures before booking, and agree a fallback date with the opposition from the start.</li>
       </ol>
+      <ol class="cycle panel" id="cp2" role="tabpanel" aria-labelledby="ct2" hidden>
+        <li><b>Experience</b>A second ambassador video, promised through a representative, never arrived, though we had planned the campaign around two.</li>
+        <li><b>Reflection on action</b>We had no direct relationship with the person who had to act, and could not follow up ourselves.</li>
+        <li><b>Theory</b>On a power–interest grid the ambassador was high power but low interest, reached only through an intermediary <span class="cite">(Mendelow, 1981)</span>, so the commitment was always fragile. We had listed this risk and planned back-up content, and Frank Warren's video carried the campaign.</li>
+        <li><b>Preparation</b>Next time we would secure ambassador content before announcing it, and set a cut-off date after which the plan goes ahead without it.</li>
+      </ol>
+      <ol class="cycle panel" id="cp3" role="tabpanel" aria-labelledby="ct3" hidden>
+        <li><b>Experience</b>In the build-up we chose to have one point of contact for every club and venue. We thought it would be quicker: one person would know where things stood with everyone, and could give a club or a player the go-ahead straight away without first catching up with a teammate. When the venue fell through in match week, Joel handled it all and we resolved it in time.</li>
+        <li><b>Reflection on action</b>It worked, but it left the project dependent on one person, and our reason for it did not hold. Because we live together, we were already updating the rest of the team on our progress every day, so keeping two liaison members on the same page would have been far easier than we expected.</li>
+        <li><b>Theory</b>A RACI matrix spreads responsibility so that work does not rest on one person <span class="cite">(Maylor and Turner, 2022)</span>; in practice we had concentrated it.</li>
+        <li><b>Preparation</b>Next time one liaison member would take TVAA FC and its players, the other would take the opposition, and we would split the venues between us, so either could act and the workload was shared.</li>
+      </ol>
+      </div>
       <div class="read flow">
-        <p>The setbacks were useful. Edmondson <span class="cite">(2023)</span> separates avoidable failures, mistakes in familiar territory that good practice would have prevented, from intelligent failures, which happen in new territory and teach something. Ours were partly avoidable, but they taught us to run tasks in parallel, to keep stakeholders informed when plans change, and to give one person ownership of communication with each partner.</p>
+        <p>The setbacks were useful. Edmondson <span class="cite">(2023)</span> separates avoidable failures, mistakes in familiar territory that good practice would have prevented, from intelligent failures, which happen in new territory and teach something. Ours were partly avoidable, but they taught us to run tasks in parallel, to keep stakeholders informed when plans change, and to give each partner its own named contact within the liaison pair.</p>
         <p>The most surprising stakeholder was Mindset United. We first saw them as the opposition; by match week their manager had found the venue and the referee and was one of the most important people in the project.</p>
-        <h3>A second cycle: the video that never arrived</h3>
-        <p><b>Experience.</b> A second ambassador video, promised through a representative, never arrived, though we had planned the campaign around two. <b>Reflection.</b> We had no direct relationship with the person who had to act, and could not follow up ourselves. <b>Theory.</b> On a power–interest grid the ambassador was high power but low interest, reached only through an intermediary <span class="cite">(Mendelow, 1981)</span>, so the commitment was always fragile. We had listed this risk and planned back-up content, and Frank Warren's video carried the campaign. <b>Preparation.</b> Next time we would secure ambassador content before announcing it, and set a cut-off date after which the plan goes ahead without it.</p>
-        <p><span class="todo">[Add a third, shorter reflection on team working, using the same four steps.]</span></p>
       </div>
       <h3>Skills for our careers</h3>
       <div class="tbl"><table>
@@ -2430,7 +2458,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
            start 'top 80%' - begin as its top edge crosses 80% down the viewport, i.e. just after it appears.
            end 'top 35%'   - finish while it is still comfortably in view.
            scrub .5        - progress follows the scrollbar, eased over half a second so it never jumps. */
-        q('.engine.panel, .cycle.panel').forEach(function(el){
+        q('.engine.panel, .cycle.panel:not([hidden])').forEach(function(el){
           gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top 80%',end:'top 35%',scrub:.5}})
             .fromTo(el,{'--p':0},{'--p':1,duration:1},0)
             .fromTo(el.children,{'--on':0},{'--on':1,duration:.22,stagger:.26},0);
@@ -2532,6 +2560,20 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
     if(e.target===dlg||e.target.closest('.ev-x')) dlg.close();
   });
   dlg.addEventListener('close',function(){ if(last) last.focus(); });
+})();
+
+/* Reflection tabs: one four-stage cycle per experience. */
+(function(){
+  var bar=document.querySelector('.cyc-tabs'); if(!bar) return;
+  var tabs=[].slice.call(bar.querySelectorAll('[role=tab]'));
+  function show(t,focus){ tabs.forEach(function(x){ var on=x===t, pn=document.getElementById(x.getAttribute('aria-controls'));
+      x.setAttribute('aria-selected',on?'true':'false'); x.tabIndex=on?0:-1; pn.hidden=!on;
+      if(on){ pn.style.removeProperty('--p'); [].forEach.call(pn.children,function(li){ li.style.removeProperty('--on'); });
+        if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ gsap.fromTo(pn,{'--p':0},{'--p':1,duration:.6,ease:'power2.out'}); gsap.fromTo(pn.children,{'--on':0},{'--on':1,duration:.25,stagger:.12}); } } });
+    if(focus) t.focus(); }
+  tabs.forEach(function(t,i){ t.addEventListener('click',function(){ show(t); });
+    t.addEventListener('keydown',function(e){ var k=e.key, n=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;
+      if(n===null) return; e.preventDefault(); show(tabs[(n+tabs.length)%tabs.length],true); }); });
 })();
 </script>
 </body>
