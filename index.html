@@ -486,6 +486,39 @@ body{font-size:1.04rem;line-height:1.62;letter-spacing:-.003em}
 .head .crit{background:rgba(8,4,2,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:rgba(182,223,245,.4)}
 @media (min-width:901px){.bar{position:fixed;left:0;right:0;top:0;margin-bottom:0}}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* SWOT: a vertical tab list beside a dark panel that slides to each quadrant. */
+.swot{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center}
+.swot-side{display:flex;flex-direction:column}
+.swot-tabs{display:flex;flex-direction:column;gap:4px}
+.swot-tabs button{position:relative;display:grid;grid-template-columns:34px 1fr;column-gap:12px;text-align:left;font:inherit;color:var(--ink);background:none;border:0;border-radius:14px;padding:14px 14px 14px 22px;cursor:pointer;transition:background .25s ease}
+.swot-tabs button:hover{background:rgba(8,4,2,.04)}
+.swot-tabs button[aria-selected="true"]{background:rgba(8,4,2,.06)}
+.swot-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.swot-tabs .rail{position:absolute;left:9px;top:14px;bottom:14px;width:2px;border-radius:2px;background:rgba(8,4,2,.1);overflow:hidden}
+.swot-tabs .rail b{position:absolute;inset:0;background:var(--red);transform-origin:top;transform:scaleY(0)}
+.swot-tabs button[aria-selected="true"] .rail b{transform:scaleY(var(--fill,1))}
+.swot-tabs .ltr{grid-row:1 / span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-size:1.3rem;background:rgba(8,4,2,.07);color:var(--muted);transition:background .25s ease,color .25s ease}
+.swot-tabs button[aria-selected="true"] .ltr{background:#080402;color:#fff}
+.swot-tabs .tt{font-family:var(--display);font-size:1.45rem;line-height:1.1;color:var(--muted);transition:color .25s ease}
+.swot-tabs button[aria-selected="true"] .tt{color:var(--ink)}
+.swot-tabs .dd{font-size:.88rem;color:var(--muted);overflow:hidden;max-height:0;opacity:0;transition:max-height .3s ease,opacity .3s ease,margin .3s ease}
+.swot-tabs button[aria-selected="true"] .dd{max-height:3em;opacity:1;margin-top:3px}
+.swot-play{align-self:flex-start;margin-top:8px;font:inherit;font-size:.8rem;color:var(--muted);background:none;border:1px solid rgba(8,4,2,.15);border-radius:99px;padding:5px 12px;cursor:pointer}
+.swot-play:hover{color:var(--ink);border-color:rgba(8,4,2,.35)}
+.swot-play:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.swot-panel{display:grid;padding:34px 34px 32px;min-height:400px}
+.swot-pane{grid-area:1/1;position:relative;align-self:center}
+.swot-pane[hidden]{display:block;visibility:hidden;opacity:0;pointer-events:none}
+.swot-pane .big{position:absolute;right:-6px;top:-22px;font-family:var(--display);font-size:6.5rem;line-height:1;color:var(--pb);opacity:.08}
+.swot-pane h4{position:relative;font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;color:#fff;margin:0 0 18px}
+.swot-pane ul{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.swot-pane li{position:relative;padding-left:18px;font-size:.98rem;line-height:1.5;color:#C5D8E4}
+.swot-pane li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--pb);opacity:.7}
+.swot-pane li.hit{color:#fff}
+.swot-pane li.hit::before{background:var(--red);opacity:1;box-shadow:0 0 10px rgba(224,9,31,.8)}
+.swot-pane li em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--red-hi);border:1px solid rgba(255,90,105,.5);border-radius:99px;padding:1px 8px;margin-left:8px;white-space:nowrap}
+@media (max-width:860px){.swot{grid-template-columns:minmax(0,1fr);gap:16px}.swot-panel{min-height:0;padding:26px 22px}.swot-pane .big{font-size:5rem}}
 </style>
 <style id="viz">
 /* ================= charts and figures: instrument panels =================
@@ -971,6 +1004,31 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
         </div>
         <figcaption>Thames Valley Air Ambulance gazebo and stall setup.</figcaption>
       </figure>
+    </div>
+
+    <div class="block stack">
+      <div class="read flow">
+        <h2>Testing the idea</h2>
+        <p>Before setting objectives, we tested the idea with a SWOT analysis of what we brought, what held us back, and what outside the team could help or stop us.</p>
+      </div>
+      <div class="swot" data-interval="9000">
+        <div class="swot-side">
+          <div class="swot-tabs" role="tablist" aria-orientation="vertical" aria-label="SWOT analysis">
+          <button type="button" role="tab" id="swt-s" aria-controls="swp-s" aria-selected="true"><i class="rail" aria-hidden="true"><b></b></i><span class="ltr" aria-hidden="true">S</span><span class="tt">Strengths</span><span class="dd">Internal and helpful: what we brought</span></button>
+          <button type="button" role="tab" id="swt-w" aria-controls="swp-w" aria-selected="false" tabindex="-1"><i class="rail" aria-hidden="true"><b></b></i><span class="ltr" aria-hidden="true">W</span><span class="tt">Weaknesses</span><span class="dd">Internal and harmful: what held us back</span></button>
+          <button type="button" role="tab" id="swt-o" aria-controls="swp-o" aria-selected="false" tabindex="-1"><i class="rail" aria-hidden="true"><b></b></i><span class="ltr" aria-hidden="true">O</span><span class="tt">Opportunities</span><span class="dd">External and helpful: what we could build on</span></button>
+          <button type="button" role="tab" id="swt-t" aria-controls="swp-t" aria-selected="false" tabindex="-1"><i class="rail" aria-hidden="true"><b></b></i><span class="ltr" aria-hidden="true">T</span><span class="tt">Threats</span><span class="dd">External and harmful: what could stop the match</span></button>
+          </div>
+          <button type="button" class="swot-play" aria-label="Pause autoplay"><span>Pause</span></button>
+        </div>
+        <div class="swot-panel panel">
+          <div class="swot-pane" role="tabpanel" id="swp-s" aria-labelledby="swt-s"><span class="big" aria-hidden="true">S</span><h4>Strengths</h4><ul><li>A family link to TVAA FC, giving direct access to the club</li><li>Experience of running football events, and of playing at academy and semi-professional level</li><li>4,074 Instagram followers between us, against the club's 821 on Instagram and Facebook</li><li>Very low cost: a £100 budget, with players, kit and promotion free</li><li>TVAA is a well-known local charity with strong public goodwill</li></ul></div>
+          <div class="swot-pane" role="tabpanel" id="swp-w" aria-labelledby="swt-w" hidden><span class="big" aria-hidden="true">W</span><h4>Weaknesses</h4><ul><li>The charity match had lapsed, so there was no recent event to copy and no proof the club could still put one on</li><li>Low commitment in the player group and no way of confirming availability, so a full squad was uncertain until late</li><li>Based in Bath, about 80 miles from Aylesbury, so venue visits and local promotion had to be done remotely</li><li>A heavy student workload, limiting the time any of us could give each week</li><li>No direct contact with TVAA itself, so we depended on the club for anything we needed from the charity</li></ul></div>
+          <div class="swot-pane" role="tabpanel" id="swp-o" aria-labelledby="swt-o" hidden><span class="big" aria-hidden="true">O</span><h4>Opportunities</h4><ul><li>Relaunching the match as a regular fixture</li><li>Strong local support: people “kick in straight away” for the air ambulance</li><li>Ambassador videos through our personal networks</li><li>Gift Aid adding 25% to eligible donations</li><li>A partnership with the opposing club</li></ul></div>
+          <div class="swot-pane" role="tabpanel" id="swp-t" aria-labelledby="swt-t" hidden><span class="big" aria-hidden="true">T</span><h4>Threats</h4><ul><li class="hit">Venue availability and cost, such as Marlow at £500 plus VAT<em>Happened</em></li><li class="hit">Player availability, such as clashes with veterans fixtures<em>Happened</em></li><li>Bad weather cancelling a match on grass</li><li class="hit">Ambassadors reached only through intermediaries<em>Happened</em></li><li>Player injury in an amateur match</li></ul></div>
+        </div>
+      </div>
+      <p class="read">Three of these threats happened: the venue, player availability and the second ambassador. We scored them in our risk assessment, covered in How We Managed It.</p>
     </div>
 
     <div class="block stack">
@@ -2588,6 +2646,42 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
   tabs.forEach(function(t,i){ t.addEventListener('click',function(){ show(t); });
     t.addEventListener('keydown',function(e){ var k=e.key, n=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?tabs.length-1:null;
       if(n===null) return; e.preventDefault(); show(tabs[(n+tabs.length)%tabs.length],true); }); });
+})();
+
+/* SWOT: autoplay through the four quadrants while on screen; hover or focus pauses it,
+   choosing a quadrant or pressing Pause stops it for good. */
+(function(){
+  var root=document.querySelector('.swot'); if(!root) return;
+  var tabs=[].slice.call(root.querySelectorAll('[role=tab]')), panes=tabs.map(function(t){ return document.getElementById(t.getAttribute('aria-controls')); });
+  var btn=root.querySelector('.swot-play'), calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ms=+root.getAttribute('data-interval')||9000, cur=0, prog=0, stopped=calm, hover=false, focus=false, seen=false, last=0;
+  function fill(){ tabs[cur].style.setProperty('--fill', stopped?1:prog); }
+  function show(i,dir,user){
+    i=(i+tabs.length)%tabs.length; if(user){ stopped=true; label(); }
+    var from=panes[cur], to=panes[i];
+    tabs.forEach(function(t,j){ var on=j===i; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+    if(i!==cur){
+      to.hidden=false; from.hidden=true;
+      if(window.gsap&&!calm){ gsap.killTweensOf([from,to]);
+        gsap.fromTo(to,{opacity:0,y:dir*26},{opacity:1,y:0,duration:.4,ease:'power3.out',clearProps:'transform'}); }
+    }
+    cur=i; prog=0; fill();
+  }
+  function label(){ btn.querySelector('span').textContent=stopped?'Play':'Pause'; btn.setAttribute('aria-label',stopped?'Resume autoplay':'Pause autoplay'); fill(); }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){ show(i,i>=cur?1:-1,true); });
+    t.addEventListener('keydown',function(e){ var m={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:tabs.length-1}; if(!(e.key in m)) return;
+      e.preventDefault(); var n=(m[e.key]+tabs.length)%tabs.length; show(n,n>=cur?1:-1,true); tabs[n].focus(); });
+  });
+  btn.addEventListener('click',function(){ stopped=!stopped; label(); });
+  root.addEventListener('pointerenter',function(){ hover=true; }); root.addEventListener('pointerleave',function(){ hover=false; });
+  root.addEventListener('focusin',function(){ focus=true; }); root.addEventListener('focusout',function(e){ if(!root.contains(e.relatedTarget)) focus=false; });
+  if(window.IntersectionObserver) new IntersectionObserver(function(en){ seen=en[0].isIntersecting; },{threshold:.3}).observe(root);
+  if(calm){ btn.hidden=true; }
+  label();
+  (function tick(now){ var dt=last?now-last:0; last=now;
+    if(!stopped&&!hover&&!focus&&seen&&!root.closest('[hidden]')){ prog+=dt/ms; if(prog>=1) show(cur+1,1,false); else fill(); }
+    requestAnimationFrame(tick); })(performance.now());
 })();
 </script>
 </body>
