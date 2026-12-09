@@ -882,7 +882,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
 .ev-btn:focus-visible,.ev-link:focus-visible,.ev-x:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .ev figcaption{font-size:.86rem;line-height:1.45;margin-top:8px;color:var(--ink)}
 .ev-link{font:inherit;color:var(--red);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.block[id]{scroll-margin-top:96px}@media (max-width:720px){.block[id]{scroll-margin-top:120px}}
+.page [id]{scroll-margin-top:96px}@media (max-width:720px){.page [id]{scroll-margin-top:120px}}
 .mails{max-width:var(--measure);margin-top:18px}.mail-h{font-family:var(--body);font-size:1rem;font-weight:600;margin:26px 0 8px}.mail{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:14px 18px;margin:0 0 12px}.mail dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:.86rem}.mail dt{color:var(--muted)}.mail dd{margin:0}.mail-b p{margin:0 0 .7em;font-size:.95rem;line-height:1.55}.mail-b p:last-child{margin-bottom:0}
 .ev-gal{display:grid;grid-auto-flow:column;grid-auto-columns:min(240px,62vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;margin-top:20px}
 .ev-gal>div{scroll-snap-align:start}
@@ -983,17 +983,17 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
       </div>
     </div>
     <ol class="lens-list">
-      <li><p class="n">01 / 05</p><h2>A lifesaving charity with no state funding</h2><p>Thames Valley Air Ambulance was called out 3,302 times last year, yet it receives no government or NHS funding. Every mission depends on donations.</p><p><a href="#project">Why we chose TVAA</a></p></li>
-      <li><p class="n">02 / 05</p><h2>Eight grounds, one pitch</h2><p>A fixture clash and a cancellation cost us two dates. Mindset United's manager found us an astro at Kingsbrook, so rain could not call it off, and we kicked off at 4pm.</p><p><a href="#management">See how we managed it</a></p></li>
-      <li><p class="n">03 / 05</p><h2>A campaign with one destination</h2><p>Our own matchday graphics, a LinkedIn post and a video from Frank Warren, all sending people to a single JustGiving page.</p><p><a href="#project">See the campaign</a></p></li>
-      <li><p class="n">04 / 05</p><h2>Sunday 8 November, 4pm</h2><p>TVAA FC and Mindset United lined up at Kingsbrook for a minute's silence, then played under the floodlights. Afterwards both clubs and their supporters gathered at Rivets to watch the football together.</p><p><a href="#project">See the match</a></p></li>
-      <li><p class="n">05 / 05</p><h2>What it raised</h2><p>£1,465 against a £500 target, and the two clubs have arranged a rematch for 17 January 2027.</p><p><a href="#impact">See the impact</a></p></li>
+      <li><p class="n">01 / 05</p><h2>A lifesaving charity with no state funding</h2><p>Thames Valley Air Ambulance was called out 3,302 times last year, yet it receives no government or NHS funding. Every mission depends on donations.</p><p><a href="#why-tvaa">Why we chose TVAA</a></p></li>
+      <li><p class="n">02 / 05</p><h2>Eight grounds, one pitch</h2><p>A fixture clash and a cancellation cost us two dates. Mindset United's manager found us an astro at Kingsbrook, so rain could not call it off, and we kicked off at 4pm.</p><p><a href="#managing-risk">See how we managed it</a></p></li>
+      <li><p class="n">03 / 05</p><h2>A campaign with one destination</h2><p>Our own matchday graphics, a LinkedIn post and a video from Frank Warren, all sending people to a single JustGiving page.</p><p><a href="#campaign">See the campaign</a></p></li>
+      <li><p class="n">04 / 05</p><h2>Sunday 8 November, 4pm</h2><p>TVAA FC and Mindset United lined up at Kingsbrook for a minute's silence, then played under the floodlights. Afterwards both clubs and their supporters gathered at Rivets to watch the football together.</p><p><a href="#match">See the match</a></p></li>
+      <li><p class="n">05 / 05</p><h2>What it raised</h2><p>£1,465 against a £500 target, and the two clubs have arranged a rematch for 17 January 2027.</p><p><a href="#results">See the impact</a></p></li>
     </ol>
   </section>
       <p class="fig-label fig-out">Figure 1: The project in five cards</p>
 
   <div class="wrap">
-    <div class="block split">
+    <div id="why-tvaa" class="block split">
       <div class="read flow">
         <h2>Why Thames Valley Air Ambulance</h2>
         <p>Thames Valley Air Ambulance (TVAA) brings critical care to the scene of emergencies across Berkshire, Buckinghamshire and Oxfordshire. Its purpose is “to give everybody within our community the best chance of surviving and recovering from an emergency” <span class="cite">(TVAA, 2026a)</span>. It was called out 3,302 times last year, yet it receives no government or NHS funding and relies on public donations <span class="cite">(TVAA, 2026a)</span>.</p>
@@ -1224,7 +1224,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
       <p class="read">Each activity produced content or attention for the other. A single event on its own would have raised money once; linking it to an online campaign extended its reach before and after the day. We describe each activity below with the objectives it served.</p>
     </div>
 
-    <article class="activity">
+    <article id="match" class="activity">
       <div class="n" aria-hidden="true">1</div>
       <div class="stack">
         <div><h2>The charity match</h2><p class="serves">Serves objectives O1 and O3</p></div>
@@ -1256,7 +1256,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
     </div>
   </section>
 
-  <div class="wrap">
+  <div id="campaign" class="wrap">
 
 
     <article class="activity">
@@ -1409,7 +1409,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
       </div>
     </div>
 
-    <div class="block stack">
+    <div id="managing-risk" class="block stack">
       <div class="read flow">
         <h2>Managing risk</h2>
         <p>We scored each risk as impact × probability on a 1–5 scale <span class="cite">(Maylor and Turner, 2022)</span> and kept the register as a working document. The rows below are the main risks from the assessment we submitted in week 4; the full register is in Appendix B.</p>
@@ -1507,7 +1507,7 @@ h3.sub{font-weight:400;font-size:clamp(1.6rem,2.4vw,2rem);margin-top:10px}
   </div></div>
   <div class="wrap">
 
-    <div class="block stack">
+    <div id="results" class="block stack">
       <h2>Results against our objectives</h2>
       <p class="fig-label">Table 5: Results against objectives O1 to O3</p>
       <ol class="score">
